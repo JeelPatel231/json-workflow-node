@@ -1,0 +1,50 @@
+{
+  "name": "order-status-notification-workflow",
+  "nodes": [
+    {
+      "id": "__start__",
+      "transitions": [
+        {
+          "condition": "input.order.status == 'shipped'",
+          "destination": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        },
+        {
+          "condition": "input.order.status != 'shipped'",
+          "destination": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"
+        }
+      ]
+    },
+    {
+      "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "name": "print",
+      "input": "'Order ' + input.order.id + ' has been shipped!'",
+      "config": {
+        "color": "#28A745"
+      },
+      "transitions": [
+        {
+          "condition": "true",
+          "destination": "__end__"
+        }
+      ]
+    },
+    {
+      "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+      "name": "print",
+      "input": "'Order ' + input.order.id + ' is still processing.'",
+      "config": {
+        "color": "#FFC107"
+      },
+      "transitions": [
+        {
+          "condition": "true",
+          "destination": "__end__"
+        }
+      ]
+    },
+    {
+      "id": "__end__",
+      "transitions": []
+    }
+  ]
+}
