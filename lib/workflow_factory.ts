@@ -5,8 +5,6 @@ import { GenericState } from "./models/workflow-state";
 import { expressionEvalRouter } from "./expression-eval-router";
 
 export class WorkflowFactory {
-  constructor() {}
-
   create(spec: WorkflowSpec) {
     // const workflow = new StateGraph(GenericState);
 

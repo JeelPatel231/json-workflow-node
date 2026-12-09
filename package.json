@@ -6,9 +6,11 @@
     "@langchain/core": "^1.5.2",
     "@langchain/langgraph": "^1.7.7",
     "@marcbachmann/cel-js": "^8.0.0",
+    "openai": "^7.71.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "tsc": "^2.0.4",
     "tsx": "^4.23.15"
   }

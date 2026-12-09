@@ -1,39 +1,26 @@
 {
-  "name": "order-status-notification-workflow",
+  "name": "Simple LLM Workflow",
   "nodes": [
     {
       "id": "__start__",
       "transitions": [
         {
-          "condition": "input.order.status == 'shipped'",
-          "destination": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
-        },
-        {
-          "condition": "input.order.status != 'shipped'",
-          "destination": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"
-        }
-      ]
-    },
-    {
-      "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-      "name": "print",
-      "input": "'Order ' + input.order.id + ' has been shipped!'",
-      "config": {
-        "color": "#28A745"
-      },
-      "transitions": [
-        {
           "condition": "true",
-          "destination": "__end__"
+          "destination": "550e8400-e29b-41d4-a716-446655440000"
         }
       ]
     },
     {
-      "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+      "id": "550e8400-e29b-41d4-a716-446655440000",
       "name": "print",
-      "input": "'Order ' + input.order.id + ' is still processing.'",
+      "input": "\"Summarize the following text: \" + input.text",
       "config": {
-        "color": "#FFC107"
+        "instructions": "You are a helpful assistant. Be concise and accurate.",
+        "model": "openai/gpt-4o-mini",
+        "temperature": 0.4,
+        "reasoning_effort": "medium",
+        "api_key": "env.openrouter_api_key",
+        "base_url": "https://openrouter.ai/api/v1"
       },
       "transitions": [
         {

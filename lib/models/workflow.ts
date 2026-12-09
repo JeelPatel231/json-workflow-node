@@ -4,6 +4,7 @@ import { printNode } from "../nodes/executable/print";
 import { GlobalContext, GlobalContextData } from "./global-context";
 import { GenericState, GenericStateData } from "./workflow-state";
 import { GraphNode } from "@langchain/langgraph";
+import { llmNode } from "../nodes/executable/llm";
 
 export type WorkflowNodeFn = GraphNode<
   typeof GenericState,
@@ -43,7 +44,7 @@ type BaseNode = {
 
 const markerNodes = z.discriminatedUnion("id", [startNode, endNode]);
 
-const executableNodes = z.discriminatedUnion("name", [printNode]);
+const executableNodes = z.discriminatedUnion("name", [printNode, llmNode]);
 
 // const toolNodes = z.discriminatedUnion("name", []);
 
